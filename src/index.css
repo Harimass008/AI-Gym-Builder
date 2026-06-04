@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon: #c8f135;
+  --neon-dim: rgba(200, 241, 53, 0.15);
+  --dark: #0a0a0a;
+  --dark-2: #111111;
+  --dark-3: #1a1a1a;
+  --dark-4: #222222;
+  --gray: #888888;
+  --light: #f0f0f0;
+  --red: #ff3d3d;
+  --orange: #ff7b35;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--light);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', cursive;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neon);
+  border-radius: 2px;
+}
+
+/* Neon glow utilities */
+.neon-text {
+  color: var(--neon);
+  text-shadow: 0 0 20px rgba(200, 241, 53, 0.6);
+}
+
+.neon-border {
+  border: 1px solid var(--neon);
+  box-shadow: 0 0 15px rgba(200, 241, 53, 0.2), inset 0 0 15px rgba(200, 241, 53, 0.05);
+}
+
+.neon-btn {
+  background: var(--neon);
+  color: var(--dark);
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+
+.neon-btn:hover {
+  box-shadow: 0 0 30px rgba(200, 241, 53, 0.6);
+  transform: translateY(-1px);
+}
+
+.card-dark {
+  background: var(--dark-2);
+  border: 1px solid var(--dark-4);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card-dark:hover {
+  border-color: rgba(200, 241, 53, 0.3);
+  box-shadow: 0 0 20px rgba(200, 241, 53, 0.08);
+}
+
+/* Noise texture */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+/* Chat bubbles */
+.chat-user {
+  background: var(--neon);
+  color: var(--dark);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-ai {
+  background: var(--dark-3);
+  border: 1px solid var(--dark-4);
+  color: var(--light);
+  border-radius: 18px 18px 18px 4px;
+}
+
+/* Animations */
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 0 0 10px rgba(200, 241, 53, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(200, 241, 53, 0.7); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s infinite;
+}
+
+/* Progress bars */
+.progress-bar {
+  height: 4px;
+  background: var(--dark-4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--neon);
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+/* Sidebar */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: var(--gray);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  background: var(--neon-dim);
+  color: var(--neon);
+}
+
+/* Typing indicator */
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-8px); }
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--neon);
+  border-radius: 50%;
+  animation: typing 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Stat cards */
+.stat-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--dark-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
